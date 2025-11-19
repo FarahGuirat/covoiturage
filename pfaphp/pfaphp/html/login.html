@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TEasy Ride</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script type="module" defer src="assets/js/auth.js"></script>
+    <style>
+        .transparent-box {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1300px;
+            height: 600px;
+        }
+        
+        .content {
+            width: 50%;
+            color: black;
+        }
+        
+        h1 {
+            font-size: 36px;
+            color: black;
+        }
+        
+        .highlight {
+            color: #3264ff;
+            font-weight: bold;
+        }
+        
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(4px);
+            width: 90%;
+            max-width: 1200px;
+            height: 400px;
+        }
+        
+        .text-box {
+            width: 50%;
+            padding-right: 20px;
+        }
+        
+        .auth-box {
+            width: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 370px;
+            text-align: center;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(243, 240, 240, 0.6);
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3264ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        input, select {
+            color: #000 !important;
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500 !important;
+            caret-color: #000 !important;
+        }
+        
+        ::placeholder {
+            color: #555 !important;
+            opacity: 1 !important;
+        }
+        
+        .icon img {
+            width: 40px;
+            height: 40px;
+        }
+        
+        /* Error message styling */
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: none;
+            text-align: left;
+        }
+        
+        .hidden-message {
+            display: none;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            background: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <img src="image/logo.png" alt="Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </div>
+    
+    <div class="container">
+        <div class="content login-container">
+            <div class="text-box">
+                <h1><span class="highlight">Welcome Back!</span><br><br> <strong>keep connected</strong> with us</h1>
+                <p>please enter your <span class="highlight">personal info </span>to <span class="highlight">login</span></p>
+            </div>
+
+            <div class="auth-box">
+                <h2>Login</h2>
+                <p id="login-message" class="hidden-message"></p>
+                <form id="login-form" action="php/login.php" method="post">
+                    <div class="input-group">
+                        <input type="email" id="login-email" name="email" placeholder="Email" required>
+                        <div id="email-error" class="error-message"></div>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="login-password" name="password" placeholder="Password" required>
+                        <div id="password-error" class="error-message"></div>
+                    </div>
+                    <button type="submit" class="cta-btn-small">Login</button>
+                </form>
+                <p>Create new account? <a href="register.html">Register here</a></p>
+                <p>Forgot your password? <a href="reset.html">Reset here</a></p>
+            </div>
+        </div>
+    </div>
+    
+    
+    <footer class="footer" style="position: fixed;">
+        <p class="copyrighttext">&copy; 2025. All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="#"><img src="image/instagram.png" alt="Instagram"></a>
+            <a href="#"><img src="image/facebook.png" alt="Facebook"></a>
+            <a href="#"><img src="image/whatsapp.png" alt="WhatsApp"></a>
+        </div>
+    </footer>
+    <!-- Supprime cette ligne -->
+<script type="module" defer src="assets/js/auth.js"></script>
+
+
+</body>
+</html>

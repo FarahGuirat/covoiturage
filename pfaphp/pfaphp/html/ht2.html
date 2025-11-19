@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEasyRide - Résultats de Recherche</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --navy-blue: #001f3f;
+            --navy-light: #2c3e50;
+            --accent-blue: #3498db;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #333;
+            --white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-gray);
+            color: var(--dark-gray);
+        }
+        
+        .header {
+            background-color: var(--navy-blue);
+            color: var(--white);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--white);
+        }
+        
+        .search-bar {
+            display: flex;
+            width: 40%;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .search-bar button {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .user-menu i {
+            cursor: pointer;
+            font-size: 18px;
+        }
+        
+        .user-menu img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .notification-badge {
+            position: relative;
+        }
+        
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: var(--white);
+            padding: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar-menu li {
+            padding: 12px 15px;
+            margin-bottom: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-menu li:hover {
+            background-color: var(--medium-gray);
+        }
+        
+        .sidebar-menu li.active {
+            background-color: var(--navy-light);
+            color: var(--white);
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 10px;
+        }
+        
+        .content {
+            flex: 1;
+            padding: 20px;
+        }
+        
+        .search-results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .search-results-header h2 {
+            color: var(--navy-blue);
+            margin: 0;
+        }
+        
+        .sort-options {
+            display: flex;
+            align-items: center;
+        }
+        
+        .sort-options select {
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid var(--medium-gray);
+            margin-left: 10px;
+        }
+        
+        .rides-feed {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        .ride-card {
+            border-bottom: 1px solid var(--medium-gray);
+            padding: 15px 0;
+        }
+        
+        .ride-card:last-child {
+            border-bottom: none;
+        }
+        
+        .ride-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .ride-header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+        
+        .ride-info h3 {
+            margin: 0;
+            color: var(--navy-blue);
+        }
+        
+        .ride-info p {
+            margin: 5px 0;
+            color: var(--dark-gray);
+        }
+        
+        .ride-details {
+            display: flex;
+            margin: 10px 0;
+        }
+        
+        .route {
+            flex: 1;
+            padding: 10px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+        }
+        
+        .route p {
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .route p i {
+            margin-right: 10px;
+            color: var(--accent-blue);
+        }
+        
+        .ride-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: var(--navy-blue);
+            font-size: 18px;
+        }
+        
+        .view-button {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .reviews {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: var(--light-gray);
+            border-radius: 4px;
+        }
+        
+        .review {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+        
+        .review:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+        }
+        
+        .review-header img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .stars {
+            color: gold;
+            margin-left: auto;
+        }
+        
+        .review-content {
+            margin-top: 5px;
+        }
+        
+        .right-sidebar {
+            width: 300px;
+            padding: 20px;
+            background-color: var(--white);
+            box-shadow: -2px 0 5px rgba(0,0,0,0.05);
+        }
+        
+        .filter-section {
+            margin-bottom: 20px;
+        }
+        
+        .filter-section h3 {
+            color: var(--navy-blue);
+            margin-top: 0;
+        }
+        
+        .filter-option {
+            margin-bottom: 10px;
+        }
+        
+        .filter-option label {
+            margin-left: 5px;
+        }
+        
+        .upcoming-rides {
+            margin-top: 30px;
+        }
+        
+        .upcoming-ride {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+        
+        .upcoming-ride:last-child {
+            border-bottom: none;
+        }
+        
+        .upcoming-ride img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 1200px) {
+            .right-sidebar {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 80px;
+                padding: 10px;
+            }
+            
+            .sidebar-menu li span {
+                display: none;
+            }
+            
+            .sidebar-menu li i {
+                margin-right: 0;
+                font-size: 20px;
+            }
+            
+            .search-bar {
+                width: 60%;
+            }
+            
+            .search-results-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .sort-options {
+                margin-top: 10px;
+                width: 100%;
+            }
+            
+            .sort-options select {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">TEasyRide</div>
+        <form class="search-bar" action="ht2.html" method="get">
+            <input type="text" name="q" placeholder="Rechercher des trajets...">
+            <button type="submit"><i class="fas fa-search"></i></button>
+        </form>
+        <div class="user-menu">
+            <div class="notification-badge">
+                <i class="fas fa-bell"></i>
+                <span class="badge">3</span>
+            </div>
+            <div class="notification-badge">
+                <i class="fas fa-envelope"></i>
+                <span class="badge">1</span>
+            </div>
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Profile" id="profilePhoto">
+        </div>
+    </div>
+    
+    <div class="main-container">
+        <div class="sidebar">
+            <ul class="sidebar-menu">
+                <li data-tab="home"><i class="fas fa-home"></i> <span>Accueil</span></li>
+                <li data-tab="my-rides"><i class="fas fa-car"></i> <span>Mes Trajets</span></li>
+                <li data-tab="upcoming"><i class="fas fa-calendar-alt"></i> <span>À venir</span></li>
+                <li data-tab="history"><i class="fas fa-history"></i> <span>Historique</span></li>
+                <li data-tab="reviews"><i class="fas fa-star"></i> <span>Avis</span></li>
+                <li data-tab="settings"><i class="fas fa-cog"></i> <span>Paramètres</span></li>
+                <li data-tab="help"><i class="fas fa-question-circle"></i> <span>Aide</span></li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            <div class="search-results-header">
+                <h2>Résultats de recherche pour "Tunis"</h2>
+                <div class="sort-options">
+                    <span>Trier par:</span>
+                    <select id="sortBy">
+                        <option value="price-asc">Prix (Croissant)</option>
+                        <option value="price-desc">Prix (Décroissant)</option>
+                        <option value="date-asc">Date (Plus proche)</option>
+                        <option value="date-desc">Date (Plus lointaine)</option>
+                        <option value="rating">Meilleures notes</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="rides-feed" id="ridesFeed">
+                <!-- Rides will be dynamically inserted here -->
+            </div>
+        </div>
+        
+        <div class="right-sidebar">
+            <div class="filter-section">
+                <h3>Filtrer les Résultats</h3>
+                <form id="filterForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="De..." value="Tunis">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="À...">
+                    </div>
+                    <div class="form-group">
+                        <input type="date" placeholder="Date">
+                    </div>
+                    <h4>Fourchette de Prix</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="number" placeholder="Min DT" min="0">
+                        </div>
+                        <div class="form-group">
+                            <input type="number" placeholder="Max DT" min="0">
+                        </div>
+                    </div>
+                    <h4>Évaluation</h4>
+                    <div class="filter-option">
+                        <input type="checkbox" id="rating5">
+                        <label for="rating5">★★★★★</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="rating4">
+                        <label for="rating4">★★★★☆ & plus</label>
+                    </div>
+                    <div class="filter-option">
+                        <input type="checkbox" id="rating3">
+                        <label for="rating3">★★★☆☆ & plus</label>
+                    </div>
+                    <button type="submit" class="post-button" style="width: 100%; margin-top: 10px;">Appliquer les Filtres</button>
+                </form>
+            </div>
+            
+            <div class="upcoming-rides" id="sidebarUpcomingRides">
+                <h3>Vos Trajets à Venir</h3>
+                <!-- Upcoming rides will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Check session 
+            try {
+                const sessionResponse = await fetch('php/check_session.php');
+                const sessionData = await sessionResponse.json();
+                if (!sessionData.success) {
+                    window.location.href = 'login.html';
+                    return;
+                }
+            } catch (error) {
+                console.error('Session check failed:', error);
+                window.location.href = 'login.html';
+            }
+
+            // Get rides from API
+            async function getRides() {
+                try {
+                    const response = await fetch('php/get_matching_rides.php');
+                    const data = await response.json();
+                    if (!data.success) {
+                        throw new Error(data.message);
+                    }
+                    return data.rides;
+                } catch (error) {
+                    console.error('Error fetching rides:', error);
+                    return [];
+                }
+            }
+
+            // Initialize rides
+            let rides = await getRides();
+
+            // DOM Elements
+            const ridesFeed = document.getElementById('ridesFeed');
+            const filterForm = document.getElementById('filterForm');
+            const sortBy = document.getElementById('sortBy');
+            const sidebarUpcomingRides = document.getElementById('sidebarUpcomingRides');
+            const sidebarMenuItems = document.querySelectorAll('.sidebar-menu li');
+            const profilePhoto = document.getElementById('profilePhoto');
+            const notificationIcon = document.querySelector('.fa-bell');
+            const messageIcon = document.querySelector('.fa-envelope');
+            
+            // Initialize the app
+            function init() {
+                // Get search query from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const query = urlParams.get('q');
+                
+                if (query) {
+                    document.querySelector('.search-results-header h2').textContent = `Résultats de recherche pour "${query}"`;
+                    filterRides(query);
+                } else {
+                    renderRides(rides);
+                }
+                
+                renderUpcomingRides();
+                setupEventListeners();
+                
+                // Set minimum date to today
+                filterForm.querySelector('input[type="date"]').min = new Date().toISOString().split('T')[0];
+            }
+
+            // Set up event listeners
+            function setupEventListeners() {
+                // Filter form submission
+                filterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    filterRides();
+                });
+
+                // Sort change
+                sortBy.addEventListener('change', function() {
+                    sortRides();
+                });
+
+                // View details button event delegation
+                ridesFeed.addEventListener('click', function(e) {
+                    if (e.target.classList.contains('view-button')) {
+                        const rideCard = e.target.closest('.ride-card');
+                        toggleReviews(rideCard);
+                    }
+                });
+
+                // Sidebar menu navigation
+                sidebarMenuItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        // In a real app, this would navigate to the selected page
+                        alert(`Navigation vers ${this.querySelector('span').textContent}`);
+                    });
+                });
+
+                // Profile photo click - go to settings
+                profilePhoto.addEventListener('click', function() {
+                    alert("Navigation vers les paramètres du compte");
+                });
+
+                // Notification icon click
+                notificationIcon.addEventListener('click', function() {
+                    alert('Vous avez 3 nouvelles notifications');
+                });
+
+                // Message icon click
+                messageIcon.addEventListener('click', function() {
+                    alert('Vous avez 1 nouveau message');
+                });
+            }
+
+            // Render rides to the feed
+            function renderRides(ridesToRender) {
+                ridesFeed.innerHTML = '';
+                
+                if (ridesToRender.length === 0) {
+                    ridesFeed.innerHTML = '<p class="no-rides">Aucun trajet ne correspond à vos critères. Essayez d\'ajuster vos filtres.</p>';
+                    return;
+                }
+                
+                ridesToRender.forEach(ride => {
+                    const rideElement = createRideElement(ride);
+                    ridesFeed.appendChild(rideElement);
+                });
+            }
+
+            // Create HTML for a single ride
+            function createRideElement(ride) {
+                const rideElement = document.createElement('div');
+                rideElement.className = 'ride-card';
+                rideElement.dataset.id = ride.id;
+                
+                // Format date in French
+                const rideDate = new Date(ride.date);
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                const formattedDate = rideDate.toLocaleDateString('fr-FR', options);
+                
+                // Create stars for rating
+                const fullStars = Math.floor(ride.driver.rating);
+                const hasHalfStar = ride.driver.rating % 1 >= 0.5;
+                let starsHTML = '';
+                
+                for (let i = 0; i < 5; i++) {
+                    if (i < fullStars) {
+                        starsHTML += '<i class="fas fa-star"></i>';
+                    } else if (i === fullStars && hasHalfStar) {
+                        starsHTML += '<i class="fas fa-star-half-alt"></i>';
+                    } else {
+                        starsHTML += '<i class="far fa-star"></i>';
+                    }
+                }
+                
+                // Ride header
+                rideElement.innerHTML = `
+                    <div class="ride-header">
+                        <img src="${ride.driver.photo}" alt="Conducteur">
+                        <div class="ride-info">
+                            <h3>${ride.driver.name}</h3>
+                            <p>${starsHTML} ${ride.driver.rating} (${ride.driver.reviews} avis)</p>
+                        </div>
+                    </div>
+                    <div class="ride-details">
+                        <div class="route">
+                            <p><i class="fas fa-map-marker-alt"></i> <strong>De :</strong> ${ride.from}</p>
+                            <p><i class="fas fa-flag-checkered"></i> <strong>À :</strong> ${ride.to}</p>
+                            <p><i class="fas fa-calendar-alt"></i> <strong>Date :</strong> ${formattedDate}, ${ride.time}</p>
+                        </div>
+                    </div>
+                    <div class="ride-meta">
+                        <div class="price">${ride.price} DT par place</div>
+                        <div class="seats-available">${ride.seats} place${ride.seats !== 1 ? 's' : ''} disponible${ride.seats !== 1 ? 's' : ''}</div>
+                        <button class="view-button">Voir Détails</button>
+                    </div>
+                    <div class="reviews" style="display: none;">
+                        <h4>Avis Récents</h4>
+                        ${ride.reviews.map(review => `
+                            <div class="review">
+                                <div class="review-header">
+                                    <img src="${review.photo}" alt="Auteur">
+                                    <span>${review.user}</span>
+                                    <div class="stars">
+                                        ${'<i class="fas fa-star"></i>'.repeat(Math.floor(review.rating))}
+                                        ${review.rating % 1 >= 0.5 ? '<i class="fas fa-star-half-alt"></i>' : ''}
+                                        ${'<i class="far fa-star"></i>'.repeat(5 - Math.ceil(review.rating))}
+                                    </div>
+                                </div>
+                                <div class="review-content">
+                                    ${review.comment}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                return rideElement;
+            }
+
+            // Render upcoming rides in sidebar
+            function renderUpcomingRides() {
+                sidebarUpcomingRides.innerHTML = '<h3>Vos Trajets à Venir</h3>';
+                
+                if (rides.length === 0) {
+                    sidebarUpcomingRides.innerHTML += '<p>Aucun trajet prévu pour le moment.</p>';
+                    return;
+                }
+                
+                rides.forEach(ride => {
+                    const rideDate = new Date(ride.date);
+                    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                    const formattedDate = rideDate.toLocaleDateString('fr-FR', options);
+                    
+                    const rideElement = document.createElement('div');
+                    rideElement.className = 'upcoming-ride';
+                    rideElement.innerHTML = `
+                        <img src="${ride.driver.photo}" alt="Conducteur">
+                        <div>
+                            <strong>Vers ${ride.to}</strong>
+                            <div>${formattedDate}, ${ride.time}</div>
+                        </div>
+                    `;
+                    sidebarUpcomingRides.appendChild(rideElement);
+                });
+            }
+
+            // Toggle reviews visibility
+            function toggleReviews(rideCard) {
+                const reviewsSection = rideCard.querySelector('.reviews');
+                const viewButton = rideCard.querySelector('.view-button');
+                
+                if (reviewsSection.style.display === 'none' || !reviewsSection.style.display) {
+                    reviewsSection.style.display = 'block';
+                    viewButton.textContent = 'Masquer Détails';
+                } else {
+                    reviewsSection.style.display = 'none';
+                    viewButton.textContent = 'Voir Détails';
+                }
+            }
+
+            // Filter rides based on criteria
+            function filterRides(query = '') {
+                const from = filterForm.querySelector('input:nth-of-type(1)').value.toLowerCase() || query.toLowerCase();
+                const to = filterForm.querySelector('input:nth-of-type(2)').value.toLowerCase();
+                const date = filterForm.querySelector('input[type="date"]').value;
+                const minPrice = parseFloat(filterForm.querySelector('input[type="number"]:nth-of-type(1)').value) || 0;
+                const maxPrice = parseFloat(filterForm.querySelector('input[type="number"]:nth-of-type(2)').value) || Infinity;
+                
+                const rating5 = filterForm.querySelector('#rating5').checked;
+                const rating4 = filterForm.querySelector('#rating4').checked;
+                const rating3 = filterForm.querySelector('#rating3').checked;
+                
+                const filteredRides = rides.filter(ride => {
+                    // Location filter
+                    if (from && !ride.from.toLowerCase().includes(from)) return false;
+                    if (to && !ride.to.toLowerCase().includes(to)) return false;
+                    
+                    // Date filter
+                    if (date && ride.date !== date) return false;
+                    
+                    // Price filter
+                    if (ride.price < minPrice || ride.price > maxPrice) return false;
+                    
+                    // Rating filter
+                    if (rating5 && ride.driver.rating < 5) return false;
+                    if (rating4 && ride.driver.rating < 4) return false;
+                    if (rating3 && ride.driver.rating < 3) return false;
+                    
+                    return true;
+                });
+                
+                renderRides(filteredRides);
+            }
+
+            // Sort rides based on selected option
+            function sortRides() {
+                const sortValue = sortBy.value;
+                let sortedRides = [...rides];
+                
+                switch(sortValue) {
+                    case 'price-asc':
+                        sortedRides.sort((a, b) => a.price - b.price);
+                        break;
+                    case 'price-desc':
+                        sortedRides.sort((a, b) => b.price - a.price);
+                        break;
+                    case 'date-asc':
+                        sortedRides.sort((a, b) => new Date(a.date) - new Date(b.date));
+                        break;
+                    case 'date-desc':
+                        sortedRides.sort((a, b) => new Date(b.date) - new Date(a.date));
+                        break;
+                    case 'rating':
+                        sortedRides.sort((a, b) => b.driver.rating - a.driver.rating);
+                        break;
+                }
+                
+                renderRides(sortedRides);
+            }
+
+            // Initialize the app
+            init();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - TEasy Ride</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        .spinner {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .transparent-box {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1300px;
+            height: 600px;
+        }
+
+        .content {
+            width: 50%;
+            color: black;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: black;
+        }
+
+        .highlight {
+            color: #3264ff;
+            font-weight: bold;
+        }
+
+        .reset-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(4px);
+            width: 90%;
+            max-width: 1200px;
+            height: auto;
+            transition: height 0.5s ease;
+        }
+
+        .text-box {
+            width: 50%;
+            padding-right: 20px;
+        }
+
+        .auth-box {
+            width: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 370px;
+            text-align: center;
+            transition: height 0.5s ease;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(243, 240, 240, 0.6);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3264ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        input, select {
+            color: #000 !important;
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500 !important;
+            caret-color: #000 !important;
+        }
+
+        ::placeholder {
+            color: #555 !important;
+            opacity: 1 !important;
+        }
+
+        .icon img {
+            width: 40px;
+            height: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <img src="image/logo.png" alt="Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="content reset-container">
+            <div class="text-box">
+                <h1><span class="highlight">Reset Your Password</span></h1>
+                <p>Enter your <span class="highlight">email</span> to receive a reset link</p>
+            </div>
+
+            <div class="auth-box">
+                <h2>Reset Password</h2>
+                <p id="reset-message" class="hidden-message"></p>
+                <form id="reset-form" method="POST" action="php/reset_password.php">
+                    <div class="input-group">
+                        <input type="email" id="reset-email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <button type="button" id="get-question">Get Secret Question</button>
+
+                    <div id="question-section" style="display: none;">
+                        <input type="text" id="answer" placeholder="" required>
+                        <button type="button" class="cta-btn-small" id="submit-answer">Submit Answer</button>
+                    </div>
+
+                    <div id="new-password-section" style="display: none;">
+                        <input type="password" id="new-password" placeholder="New Password" required>
+                        <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+                        <button type="button" class="cta-btn-small" id="submit-password">Reset Password</button>
+                    </div>
+                </form>
+                <p>Remember your password? <a href="login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const emailInput = document.getElementById('reset-email');
+            const getQuestionBtn = document.getElementById('get-question');
+            const questionSection = document.getElementById('question-section');
+            const answerInput = document.getElementById('answer');
+            const submitAnswerBtn = document.getElementById('submit-answer');
+            const newPasswordSection = document.getElementById('new-password-section');
+            const submitPasswordBtn = document.getElementById('submit-password');
+            const resetMessage = document.getElementById('reset-message');
+
+            let userEmail = '';
+
+            function showMessage(message, isError = false) {
+                resetMessage.textContent = message;
+                resetMessage.style.color = isError ? 'red' : 'green';
+                resetMessage.classList.remove('hidden-message');
+                setTimeout(() => resetMessage.classList.add('hidden-message'), 5000);
+            }
+
+            function expandContainer() {
+                const container = document.querySelector('.reset-container');
+                const authBox = document.querySelector('.auth-box');
+                container.style.height = 'auto';
+                authBox.style.height = 'auto';
+            }
+
+            getQuestionBtn.addEventListener('click', () => {
+                userEmail = emailInput.value.trim();
+                if (!userEmail) {
+                    showMessage('Please enter your email', true);
+                    return;
+                }
+
+                fetch("php/check_question.php", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: userEmail })
+                })
+                .then(res => {
+                    if (!res.ok) throw new Error('Network response was not ok');
+                    return res.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        answerInput.placeholder = data.question;
+                        questionSection.style.display = 'block';
+                        expandContainer();
+                        showMessage('Security question retrieved');
+                    } else {
+                        throw new Error(data.message || 'Email not found');
+                    }
+                })
+                .catch(error => {
+                    showMessage(error.message, true);
+                    console.error('Error:', error);
+                });
+            });
+
+            submitAnswerBtn.addEventListener('click', async () => {
+                const answer = answerInput.value.trim();
+                if (!answer) {
+                    showMessage('Please enter your answer', true);
+                    return;
+                }
+
+                submitAnswerBtn.disabled = true;
+                submitAnswerBtn.innerHTML = '<span class="spinner"></span> Verifying...';
+
+                try {
+                    const response = await fetch("php/verify_answer.php", {
+                        method: 'POST',
+                        headers: { 
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({ email: userEmail, answer: answer })
+                    });
+
+                    const text = await response.text();
+                    let data;
+                    
+                    try {
+                        data = JSON.parse(text);
+                    } catch (e) {
+                        console.error('Failed to parse JSON:', text);
+                        throw new Error(`Server returned invalid JSON: ${text.substring(0, 100)}`);
+                    }
+
+                    if (!response.ok) {
+                        throw new Error(data.message || `Server error: ${response.status}`);
+                    }
+
+                    if (data.success) {
+                        newPasswordSection.style.display = 'block';
+                        expandContainer();
+                        showMessage('Answer verified. Please enter new password.');
+                    } else {
+                        throw new Error(data.message || 'Incorrect answer');
+                    }
+                } catch (error) {
+                    console.error('Full error:', error);
+                    showMessage(error.message || 'Verification failed. Please try again.', true);
+                } finally {
+                    submitAnswerBtn.disabled = false;
+                    submitAnswerBtn.textContent = 'Submit Answer';
+                }
+            });
+
+            submitPasswordBtn.addEventListener('click', () => {
+                const newPassword = document.getElementById('new-password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+
+                if (!newPassword || !confirmPassword) {
+                    showMessage('Both password fields are required', true);
+                    return;
+                }
+
+                if (newPassword.length < 8) {
+                    showMessage('Password must be at least 8 characters', true);
+                    return;
+                }
+
+                if (newPassword !== confirmPassword) {
+                    showMessage('Passwords do not match', true);
+                    return;
+                }
+
+                fetch("php/reset_password.php", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        email: userEmail, 
+                        password: newPassword,
+                        confirm_password: confirmPassword
+                    })
+                })
+                .then(res => {
+                    if (!res.ok) throw new Error('Network response was not ok');
+                    return res.json();
+                })
+                .then(data => {
+                    if (data.success) {
+                        showMessage('Password updated successfully! Redirecting to login...');
+                        setTimeout(() => window.location.href = 'login.html', 2000);
+                    } else {
+                        throw new Error(data.message || 'Error updating password');
+                    }
+                })
+                .catch(error => {
+                    showMessage(error.message, true);
+                    console.error('Error:', error);
+                });
+            });
+        });
+    </script>
+
+    <footer class="footer" style="position: fixed;">
+        <p class="copyrighttext">&copy; 2025. All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="#"><img src="image/instagram.png" alt="Instagram"></a>
+            <a href="#"><img src="image/facebook.png" alt="Facebook"></a>
+            <a href="#"><img src="image/whatsapp.png" alt="WhatsApp"></a>
+        </div>
+    </footer>
+</body>
+</html>

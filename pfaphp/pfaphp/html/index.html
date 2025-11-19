@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="landing-container">
+        <img src="image/logo.png" alt="Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="./login.html">Login</a></li>
+                <li><a href="./register.html">Register</a></li>
+                <li><a href="#help-section">Help</a></li>
+            </ul>
+        </nav>
+    </div>
+<br><br><br><br><br><br><br>
+
+<div class="hero">
+    <div class="text-container">
+        <h2>Find Your Ride With <span>TEasy Ride</span></h2>
+        <p>Your Trusted Platform for Secure and Convenient Carpooling.</p>
+        <a href="./login.html" class="cta-btn">Get Started</a>
+    </div>
+    <img class="carimg" src="image/car.jpg" alt="Car Image"/>
+</div>
+
+
+<div class="services-container">
+    <div class="service-box">
+        <div class="icon">✨</div>
+        <h3>COMFORTABLE RIDES</h3>
+        <p>Enjoy a well-organized carpooling service for smooth and stress-free journeys.</p>
+    </div>
+
+    <div class="service-box">
+        <div class="icon">🔹</div>
+        <h3>FAST AND EFFICIENT SERVICE</h3>
+        <p>Our experienced drivers optimize every trip using the best practices to ensure punctuality and safety.</p>
+    </div>
+
+    <div class="service-box">
+        <div class="icon">🛡️</div>
+        <h3>SAVE ON TRANSPORTATION COSTS</h3>
+        <p>Carpooling helps you cut down on travel expenses while contributing to a more sustainable way of commuting.</p>
+    </div>
+</div>
+<div class="section3">
+    <div class="text-overlay">Reserve your ride with us!</div>
+    <div class="subtext-overlay">Fast, Reliable, and Comfortable.</div>
+    <a href="./login.html" class="cta-btn" id="bt1">Get Started</a>
+</div>
+<style>
+      .section3 {
+    position: relative;
+    width: 100%;
+    height: 40vh; 
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+</style>
+
+<div class="journey-section">
+    <!-- Top Text Section -->
+    <div class="journey-text">
+        <h2>We Value <span>Your Journey</span></h2>
+        <p>We are dedicated to providing a positive and enjoyable riding experience for every passenger, 
+            prioritizing safety, comfort, and exceptional customer service.</p>
+    </div>
+
+    <!-- Bottom Features Section -->
+    <div class="journey-features">
+        <div class="feature-box">
+            <img src="image/sedan.png" alt="Taxi Icon" class="feature-icon">
+            <h3>Safe & Secure Rides</h3>
+            <p>Experienced drivers, background-checked and professionally trained.</p>
+        </div>
+
+        <div class="feature-box">
+            <img src="image/location.png" name="Location Icon" class="feature-icon">
+            <h3>Reliable Service</h3>
+            <p>On-time arrivals and a commitment to providing reliable transportation.</p>
+        </div>
+    </div>
+</div>
+
+
+<style>
+ </style>
+<div class="container" id="help-section">
+    <!-- Passenger -->
+    <div class="box">
+        <div class="icon-container">
+            <img src="image/passenger.png" alt="Passenger Icon" class="icon">
+        </div>
+        <h2 class="title passenger">You are a <span>Passenger</span></h2>
+        <ul>
+            <li>🔍 Search for your ride</li>
+            <li>💳 Confirm your booking</li>
+            <li>💵 Pay online or in person</li>
+            <li>🚗 Travel</li>
+        </ul>
+    </div>
+
+    <!-- Driver -->
+    <div class="box">
+        <div class="icon-container">
+            <img src="image/driver.png" alt="Driver Icon" class="icon">
+        </div>
+        <h2 class="title driver">You are a <span>Driver</span></h2>
+        <ul>
+            <li>🛣️ Publish your ride</li>
+            <li>👥 Passengers book online</li>
+            <li>🚗 Travel</li>
+            <li>💰 Get paid</li>
+        </ul>
+    </div>
+</div>
+
+
+<style>
+    .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin-top: 50px;
+    width: 100%;
+    height: 400px;
+}
+.box {
+    transform: translateY(-40px); /* Move both boxes up */
+    background: white;
+    padding: 30px;
+    width: 400px;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.icon-container {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.icon {
+    width: 80px;
+    height: 80px;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.passager span {
+    color: #800040;
+}
+
+.conducteur span {
+    color: #6ca82b;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    font-size: 18px;
+    color: #555;
+}
+
+ul li {
+    margin: 10px 0;
+    display: flex;
+    align-items: center;
+}
+
+ul li::before {
+    margin-right: 10px;
+}
+
+</style>
+
+    <footer class="footer">
+        <p class="copyrighttext">&copy; 2025. All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="#"><img src="image/instagram.png" alt="Instagram"></a>
+            <a href="#"><img src="image/facebook.png" alt="Facebook"></a>
+            <a href="#"><img src="image/whatsapp.png" alt="WhatsApp"></a>
+        </div>
+    </footer>
+
+</body>
+</html>

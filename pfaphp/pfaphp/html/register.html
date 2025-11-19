@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Register - TEasy Ride</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <script defer src="assets/js/auth.js"></script>
+</head>
+<body>
+    <div class="landing-container">
+        <img src="image/logo.png" alt="Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="content login-container">
+            <div class="text-box">
+                <h1><span class="highlight">Join Us!</span><br><br><strong>Create your account</strong></h1>
+                <p>Provide your <span class="highlight">personal info</span> to <span class="highlight">register</span> and start using TEasy Ride.</p>
+            </div>
+
+            <div class="auth-box login-box">
+                <h2>Register</h2>
+                <p id="register-message" class="hidden-message"></p>
+                <form id="register-form" action="php/register.php" method="post">
+                    <div class="input-group">
+                        <input type="email" id="register-email" name="email" placeholder="Email" required />
+                        <input type="text" id="register-username" name="nom" placeholder="Username" required />
+                        <input type="password" id="register-password" name="password" placeholder="Password" required />
+                        <input type="text" name="security_question" id="register-question" placeholder="Your secret question" required><br>
+                        <input type="text" name="security_answer" id="register-answer" placeholder="Your answer"><br>
+                        <select id="register-role" onchange="toggleCarFields()" name="role" required>
+                            <option value="USER">Passenger</option>
+                            <option value="CAR_OWNER">Car Owner</option>
+                        </select>
+                    </div>
+                
+                    <div id="car-fields" style="display: none;">
+                        <div class="input-group">
+                            <input type="text" id="register-car-model" placeholder="Enter car model" />
+                            <input type="text" id="register-car-etat" placeholder="Enter car state" />
+                        </div>
+                    </div>
+                
+                    <button type="submit" class="cta-btn-small">Register</button>
+                </form>
+                
+                <p>Already have an account? <a href="login.html">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleCarFields() {
+            const role = document.getElementById("register-role").value;
+            const carFields = document.getElementById("car-fields");
+            if (role === "CAR_OWNER") {
+                carFields.style.display = "block";
+                document.getElementById("register-car-model").required = true;
+                document.getElementById("register-car-etat").required = true;
+            } else {
+                carFields.style.display = "none";
+                document.getElementById("register-car-model").required = false;
+                document.getElementById("register-car-etat").required = false;
+            }
+        }
+    </script>
+
+    <style>
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1300px;
+            height: 900px;
+            margin: auto;
+        }
+
+        .content {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            color: black;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: black;
+        }
+
+        .highlight {
+            color: #3264ff;
+            font-weight: bold;
+        }
+        input, select {
+            color: #6d6d79 !important;
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500 !important;
+            caret-color: #000 !important; /* couleur du curseur */
+}
+
+        
+::placeholder {
+            color: #555 !important; /* couleur du placeholder */
+            opacity: 1 !important;  /* s'assurer qu'il n'est pas transparent */
+}
+
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(4px);
+            width: 100%;
+            max-width: 1200px;
+            height: 700px;
+        }
+
+        .text-box {
+            width: 50%;
+            padding-right: 20px;
+        }
+
+        .login-box {
+            width: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            text-align: center;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(243, 240, 240, 0.6);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #3264ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .icon img {
+            width: 40px;
+            height: 40px;
+        }
+    </style>
+     <script src="assets/js/auth.js"></script>
+
+    <footer class="footer" style="footer.footer {
+        position: static !important;
+    }">
+        <p class="copyrighttext">&copy; 2025. All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="#"><img src="image/instagram.png" alt="Instagram"></a>
+            <a href="#"><img src="image/facebook.png" alt="Facebook"></a>
+            <a href="#"><img src="image/whatsapp.png" alt="WhatsApp"></a>
+        </div>
+    </footer>
+
+  
+</body>
+</html>

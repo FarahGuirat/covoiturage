@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ride Preferences - TEasy Ride</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        /* Reset and base styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #f5f7fa;
+        }
+        
+        .logo {
+            height: 40px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #3a5a80;
+            font-weight: 500;
+        }
+        
+        /* Main content container */
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90%;
+            max-width: 1300px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        
+        /* Header styles */
+        .preferences-header {
+            text-align: center;
+            margin: 40px 0 30px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .preferences-header h1 {
+            font-size: 36px;
+            color: #3a5a80;
+            margin-bottom: 15px;
+        }
+        
+        .highlight {
+            color: #3264ff;
+            font-weight: bold;
+        }
+        
+        /* Criteria section styles */
+        .criteria-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .criteria-section h2 {
+            color: #3264ff;
+            font-size: 24px;
+        }
+        
+        .selection-counter {
+            background: #3264ff;
+            color: #ffffff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .selection-counter.max-selected {
+            background: #dc3545;
+            color: #ffffff;
+        }
+        
+        .criteria-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .criteria-bubble {
+            background: #ffffff;
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #3264ff;
+            font-size: 14px;
+            color: #2d3748;
+            font-weight: 500;
+        }
+        
+        .criteria-bubble:hover {
+            background: #3264ff;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        
+        .criteria-bubble.selected {
+            background: #3264ff;
+            color: #ffffff;
+            border-color: #3264ff;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(50, 100, 255, 0.4);
+        }
+        
+        .criteria-bubble.disabled {
+            background: #e2e8f0;
+            color: #4a5568;
+            border-color: #cbd5e0;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+        
+        /* Button styles */
+        .btn-primary {
+            width: 220px;
+            padding: 15px;
+            background: #3264ff;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 30px auto;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .btn-primary:hover {
+            background: #d3331a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(50, 100, 255, 0.3);
+        }
+        
+        .btn-primary:disabled {
+            background: #4a5568;
+            color: #ffffff;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            opacity: 0.8;
+        }
+        
+        .btn-primary.loading {
+            padding-left: 45px;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        
+        .btn-primary.loading::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+        
+        
+        .copyrighttext {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 10px;
+            }
+            
+            .preferences-header {
+                padding: 20px;
+                margin: 20px 0;
+            }
+            
+            .preferences-header h1 {
+                font-size: 28px;
+            }
+            
+            .criteria-bubble {
+                padding: 8px 15px;
+                font-size: 13px;
+            }
+            
+            .submit-btn {
+                width: 200px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="landing-container">
+        <img src="image/logo.png" alt="Logo" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="register.html">Register</a></li>
+            </ul>
+        </nav>
+    </div>
+
+
+    <script>
+        // Check session before showing content
+        fetch('php/check_session.php')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.success) {
+                    window.location.href = 'login.html';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                window.location.href = 'login.html';
+            });
+    </script>
+
+    <div class="container">
+        <div class="preferences-header">
+            <h1>Set Your <span class="highlight">Ride Preferences</span></h1>
+            <p>Select your preferences to find the perfect carpooling matches</p>
+        </div>
+        
+        <section class="criteria-section">
+            <div class="section-header">
+                <h2>Ride Behavior</h2>
+                <span class="selection-counter" id="behavior-counter">0/5 selected</span>
+            </div>
+            <div class="criteria-container" id="behavior-criteria">
+                <!-- Generated by JavaScript -->
+            </div>
+        </section>
+        
+        <section class="criteria-section">
+            <div class="section-header">
+                <h2>Vehicle Preferences</h2>
+                <span class="selection-counter" id="vehicle-counter">0/5 selected</span>
+            </div>
+            <div class="criteria-container" id="vehicle-criteria">
+                <!-- Generated by JavaScript -->
+            </div>
+        </section>
+        
+        <section class="criteria-section">
+            <div class="section-header">
+                <h2>Driver Preferences</h2>
+                <span class="selection-counter" id="driver-counter">0/5 selected</span>
+            </div>
+            <div class="criteria-container" id="driver-criteria">
+                <!-- Generated by JavaScript -->
+            </div>
+        </section>
+        
+        <section class="criteria-section">
+            <div class="section-header">
+                <h2>Comfort & Amenities</h2>
+                <span class="selection-counter" id="comfort-counter">0/5 selected</span>
+            </div>
+            <div class="criteria-container" id="comfort-criteria">
+                <!-- Generated by JavaScript -->
+            </div>
+        </section>
+        
+        <button class="btn btn-primary" id="submit-button">Find Matching Rides</button>
+    </div>
+
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Criteria data
+            const behaviorCriteria = [
+                "No smoking in the car",
+                "No music or radio",
+                "Limited conversation",
+                "Complete silence during ride",
+                "No phone use while driving",
+                "No strong perfumes",
+                "No eating in the car",
+                "No drinks except water",
+                "Minimal stops during trip",
+                "AC must be available"
+            ];
+            
+            const vehicleCriteria = [
+                "Recent vehicle (<5 years)",
+                "Spacious vehicle",
+                "Leather seats",
+                "Sunroof available",
+                "Heated seats",
+                "Cruise control",
+                "Rearview camera",
+                "Built-in GPS",
+                "USB charger",
+                "Large trunk space"
+            ];
+            
+            const driverCriteria = [
+                "Experienced driver (5+ years)",
+                "Non-smoking driver",
+                "Punctual driver",
+                "Calm driver",
+                "Eco-friendly driving",
+                "Max 110km/h on highway",
+                "Professional driver",
+                "Driver speaks English",
+                "Driver with verified reviews",
+                "Driver with 4+ star rating"
+            ];
+            
+            const comfortCriteria = [
+                "Adjustable seats",
+                "Extra legroom",
+                "Front seat only",
+                "Easy door access",
+                "Tinted windows",
+                "Neck pillow available",
+                "Blanket available",
+                "Bottled water provided",
+                "Power outlet available",
+                "WiFi available"
+            ];
+            
+            // Create criteria bubbles
+            function createCriteriaBubbles(containerId, criteriaArray, counterId, maxSelections = 5) {
+                const container = document.getElementById(containerId);
+                const counter = document.getElementById(counterId);
+                let selectedCount = 0;
+                
+                criteriaArray.forEach(criteria => {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'criteria-bubble';
+                    bubble.textContent = criteria;
+                    
+                    bubble.addEventListener('click', function() {
+                        if (this.classList.contains('selected')) {
+                            this.classList.remove('selected');
+                            selectedCount--;
+                        } else if (selectedCount < maxSelections) {
+                            this.classList.add('selected');
+                            selectedCount++;
+                        }
+                        
+                        // Update counter
+                        counter.textContent = `${selectedCount}/${maxSelections} selected`;
+                        
+                        // Style counter when max reached
+                        if (selectedCount >= maxSelections) {
+                            counter.classList.add('max-selected');
+                            // Disable unselected bubbles
+                            document.querySelectorAll(`#${containerId} .criteria-bubble:not(.selected)`).forEach(b => {
+                                b.classList.add('disabled');
+                            });
+                        } else {
+                            counter.classList.remove('max-selected');
+                            // Enable all bubbles
+                            document.querySelectorAll(`#${containerId} .criteria-bubble`).forEach(b => {
+                                b.classList.remove('disabled');
+                            });
+                        }
+                        
+                        updateSubmitButton();
+                    });
+                    
+                    container.appendChild(bubble);
+                });
+            }
+            
+            // Update submit button state
+            function updateSubmitButton() {
+                const submitBtn = document.getElementById('submit-button');
+                if (!submitBtn) {
+                    console.error('Submit button not found in DOM');
+                    return;
+                }
+                const totalSelected = document.querySelectorAll('.criteria-bubble.selected').length;
+                submitBtn.disabled = totalSelected === 0;
+            }
+            
+            // Initialize all criteria sections
+            createCriteriaBubbles('behavior-criteria', behaviorCriteria, 'behavior-counter');
+            createCriteriaBubbles('vehicle-criteria', vehicleCriteria, 'vehicle-counter');
+            createCriteriaBubbles('driver-criteria', driverCriteria, 'driver-counter');
+            createCriteriaBubbles('comfort-criteria', comfortCriteria, 'comfort-counter');
+            
+            // Submit button functionality
+            document.getElementById('submit-button').addEventListener('click', function() {
+                const submitBtn = this;
+                submitBtn.classList.add('loading');
+
+                const selectedBubbles = document.querySelectorAll('.criteria-bubble.selected');
+                const selectedCriteria = Array.from(selectedBubbles).map(bubble => bubble.textContent.trim());
+                
+                // Create the preferences object
+                const preferences = {
+                    selectedOptions: selectedCriteria.map(text => ({
+                        category: getCategoryForOption(text),
+                        option: text
+                    }))
+                };
+
+                fetch('php/save_preferences.php', {  // Remove the leading slash
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(preferences)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Preferences saved!');
+                        window.location.href = data.redirectUrl || 'html/main.html';
+                    } else {
+                        throw new Error(data.message || 'Failed to save preferences');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error saving preferences: ' + error.message);
+                })
+                .finally(() => {
+                    submitBtn.classList.remove('loading');
+                });
+            });
+
+            // Helper function to determine category
+            function getCategoryForOption(option) {
+                if (behaviorCriteria.includes(option)) return 'behavior';
+                if (vehicleCriteria.includes(option)) return 'vehicle';
+                if (driverCriteria.includes(option)) return 'driver';
+                if (comfortCriteria.includes(option)) return 'comfort';
+                return 'unknown';
+            }
+        });
+    </script>
+    <footer class="footer">
+        <p class="copyrighttext">&copy; 2025. All Rights Reserved.</p>
+        <div class="social-icons">
+            <a href="#"><img src="image/instagram.png" alt="Instagram"></a>
+            <a href="#"><img src="image/facebook.png" alt="Facebook"></a>
+            <a href="#"><img src="image/whatsapp.png" alt="WhatsApp"></a>
+        </div>
+    </footer>
+</body>
+</html>
